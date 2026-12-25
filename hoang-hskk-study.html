@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sổ Tay Học Thuộc HSKK · 4 Bài Nói Chuẩn</title>
+  <link rel="stylesheet" href="./hoang-hskk-study.css">
+  <script defer src="./hoang-hskk-study.js"></script>
+</head>
+<body>
+  <div class="app-shell" id="app">
+    <header class="app-header">
+      <div class="header-brand">
+        <div class="brand-seal" aria-hidden="true">口语</div>
+        <div class="brand-text">
+          <h1 class="brand-title">Sổ Tay Học Thuộc HSKK</h1>
+          <p class="brand-subtitle">4 bài nói chuẩn · Tách câu học thuộc · Luyện nối từ 5 cặp</p>
+        </div>
+      </div>
+      <div class="header-controls">
+        <div class="global-summary" id="global-progress-text">Đã thuộc 0/37 câu · 0/54 từ</div>
+        <div class="speed-switch" role="group" aria-label="Tốc độ đọc tiếng Trung">
+          <button type="button" class="speed-btn" data-rate="0.75" aria-pressed="false">0.75×</button>
+          <button type="button" class="speed-btn is-active" data-rate="1" aria-pressed="true">1.0×</button>
+        </div>
+        <span class="tts-pill" id="tts-status">🔊 zh-CN</span>
+      </div>
+    </header>
+
+    <nav class="lesson-tabs" id="lesson-tabs" role="tablist" aria-label="Chọn bài học HSKK"></nav>
+
+    <main class="lesson-workspace" id="lesson-workspace" role="tabpanel">
+      <section class="lesson-hero" id="lesson-hero">
+        <div class="hero-top">
+          <span class="hero-eyebrow" id="hero-eyebrow">BÀI 01 · HSKK</span>
+          <div class="hero-grammar-list" id="hero-grammar-list"></div>
+        </div>
+        <div class="hero-prompt">
+          <h2 class="prompt-cn" id="prompt-cn"></h2>
+          <p class="prompt-pinyin" id="prompt-pinyin"></p>
+          <p class="prompt-vi" id="prompt-vi"></p>
+        </div>
+        <div class="hero-actions">
+          <nav class="quick-nav" aria-label="Đi nhanh trong bài">
+            <a class="quick-nav-link" href="#sec-sentences">1. Học thuộc câu</a>
+            <a class="quick-nav-link" href="#sec-vocab">2. Từ vựng (<span id="nav-vocab-count">0</span>)</a>
+            <a class="quick-nav-link" href="#sec-quiz">3. Nối từ 5 cặp</a>
+          </nav>
+          <button type="button" class="btn btn-primary" id="btn-speak-all">🔊 Đọc toàn bài</button>
+        </div>
+      </section>
+
+      <!-- SECTION 1: TÁCH TỪNG CÂU -->
+      <section class="section-block" id="sec-sentences">
+        <div class="section-head">
+          <div>
+            <h3 class="section-title">1. Học thuộc từng câu</h3>
+            <p class="section-desc">Bấm vào từ được tô vàng để xem nhanh Pinyin &amp; nghĩa. Bật “Che chữ Hán” để tự nói lại theo gợi ý.</p>
+          </div>
+        </div>
+        <div class="study-toolbar" id="study-toolbar">
+          <div class="toolbar-toggles">
+            <button type="button" class="toggle-pill is-on" data-pref="showPinyin" aria-pressed="true">Pinyin</button>
+            <button type="button" class="toggle-pill is-on" data-pref="showVi" aria-pressed="true">Nghĩa Việt</button>
+            <button type="button" class="toggle-pill" data-pref="maskHanzi" aria-pressed="false">Che chữ Hán</button>
+            <button type="button" class="toggle-pill is-on" data-pref="highlightVocab" aria-pressed="true">Tô từ mới</button>
+            <button type="button" class="toggle-pill" data-pref="onlyUnmastered" aria-pressed="false">Chưa thuộc</button>
+          </div>
+          <div class="toolbar-right">
+            <span class="mastery-counter" id="lesson-mastery-counter">0 / 9 câu</span>
+            <button type="button" class="btn-ghost" id="btn-reset-lesson">Đặt lại bài</button>
+          </div>
+        </div>
+        <div class="sentence-groups" id="sentence-groups"></div>
+      </section>
+
+      <!-- SECTION 2: TỪ VỰNG CHƯA BIẾT -->
+      <section class="section-block" id="sec-vocab">
+        <div class="section-head">
+          <div>
+            <h3 class="section-title">2. Danh sách từ vựng cần nhớ <span class="count-badge" id="vocab-count-badge">0 từ</span></h3>
+            <p class="section-desc">Bật ẩn Pinyin hoặc ẩn Nghĩa rồi chạm vào từng thẻ để tự kiểm tra (như flashcard).</p>
+          </div>
+          <div class="vocab-controls">
+            <button type="button" class="toggle-pill" data-pref="vocabHidePinyin" aria-pressed="false">Ẩn Pinyin</button>
+            <button type="button" class="toggle-pill" data-pref="vocabHideMeaning" aria-pressed="false">Ẩn Nghĩa</button>
+          </div>
+        </div>
+        <div class="vocab-grid" id="vocab-grid"></div>
+      </section>
+
+      <!-- SECTION 3: NỐI TỪ 5 CẶP ROLLING REFILL -->
+      <section class="section-block" id="sec-quiz">
+        <div class="section-head">
+          <div>
+            <h3 class="section-title">3. Kiểm tra nối từ · 5 cặp liên hoàn</h3>
+            <p class="section-desc">Chọn 1 nghĩa tiếng Việt (trái) và từ tiếng Trung tương ứng (phải). Nối đúng sẽ xóa cặp đó và nạp ngay từ mới!</p>
+          </div>
+          <div class="quiz-controls">
+            <button type="button" class="toggle-pill" data-pref="quizHidePinyin" aria-pressed="false">Ẩn Pinyin khi nối</button>
+            <button type="button" class="btn btn-outline" id="btn-quiz-restart">↺ Chơi lại</button>
+          </div>
+        </div>
+
+        <div class="quiz-status-bar">
+          <div class="quiz-progress-track">
+            <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+          </div>
+          <div class="quiz-metrics">
+            <span class="metric-chip">Đã nối <strong id="quiz-stat-matched">0 / 0</strong></span>
+            <span class="metric-chip">Hàng chờ <strong id="quiz-stat-queue">0</strong></span>
+            <span class="metric-chip">Lỗi sai <strong id="quiz-stat-mistakes">0</strong></span>
+            <span class="metric-chip">Chế độ <strong id="quiz-stat-mode">Toàn bộ</strong></span>
+          </div>
+        </div>
+
+        <p class="quiz-feedback" id="quiz-feedback" aria-live="polite"></p>
+
+        <div class="quiz-arena" id="quiz-arena">
+          <div class="quiz-col quiz-col-vi">
+            <div class="quiz-col-head">Nghĩa tiếng Việt</div>
+            <div class="quiz-col-list" id="quiz-col-vi"></div>
+          </div>
+          <div class="quiz-col quiz-col-zh">
+            <div class="quiz-col-head">Từ vựng tiếng Trung &amp; Pinyin</div>
+            <div class="quiz-col-list" id="quiz-col-zh"></div>
+          </div>
+        </div>
+
+        <div class="quiz-complete is-hidden" id="quiz-complete">
+          <div class="complete-stamp">完成 · HOÀN THÀNH</div>
+          <h4 class="complete-title" id="quiz-complete-title">Xuất sắc! Đã nối hết từ vựng bài này</h4>
+          <p class="complete-summary" id="quiz-complete-summary"></p>
+          <div class="complete-mistakes is-hidden" id="quiz-complete-mistakes">
+            <p class="complete-mistakes-label">Các từ vừa nối nhầm nên xem lại:</p>
+            <div class="mistake-chip-list" id="mistake-chip-list"></div>
+          </div>
+          <div class="complete-actions">
+            <button type="button" class="btn btn-primary" id="btn-quiz-replay-all">Chơi lại toàn bộ</button>
+            <button type="button" class="btn btn-outline is-hidden" id="btn-quiz-review-mistakes">Ôn lại từ hay sai</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>Tiến độ tự động lưu trên trình duyệt này · Dùng offline trực tiếp không cần mạng.</span>
+    </footer>
+
+    <!-- Popover dùng chung khi bấm/hover .vocab-inline -->
+    <div class="vocab-popover is-hidden" id="vocab-popover" role="dialog" aria-label="Chi tiết từ vựng">
+      <div class="popover-top">
+        <strong class="popover-hanzi" id="popover-hanzi"></strong>
+        <div class="popover-actions">
+          <button type="button" class="btn-icon" id="popover-speak" aria-label="Nghe phát âm">🔊</button>
+          <button type="button" class="btn-icon" id="popover-close" aria-label="Đóng">×</button>
+        </div>
+      </div>
+      <p class="popover-pinyin" id="popover-pinyin"></p>
+      <p class="popover-meaning" id="popover-meaning"></p>
+      <p class="popover-note is-hidden" id="popover-note"></p>
+    </div>
+  </div>
+</body>
+</html>
